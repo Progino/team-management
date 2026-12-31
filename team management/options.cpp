@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <iomanip>
+#include <limits>
 
 using namespace std;
 
@@ -382,8 +383,117 @@ void roster() {
 	}
 }
 
-/*void training() {
+vector <TRAINING> training;
 
+void train() {
+	system("cls");
+	if (player.empty()) {
+		cout << "------------------------" << endl;
+		cout << "  NEW TRAINING SESSION  " << endl;
+		cout << "------------------------" << endl << endl;
+		cout << "No player to train" << endl;
+		cout << "Add a player first";
+		clear();
+		return;
+	}
+	while (true) {
+		vector <string> s = { "New training session","Attendance leaderboard","Training history","Exit" };
+		int a = menu(s, "TRAINING AND ATTENDANCE");
+		switch (a) {
+		case 1: {
+			system("cls");
+			cout << "------------------------" << endl;
+			cout << "  NEW TRAINING SESSION  " << endl;
+			cout << "------------------------" << endl << endl;
+			TRAINING t;
+			cout << "Insert the month(in number): ";
+			t.month = inputControl(1, 12);
+			cout << "Insert the day: ";
+			if (t.month == 2) {
+				t.day = inputControl(1, 28);
+			}
+			else if (t.month == 4 || t.month == 6 || t.month == 9 || t.month == 11) {
+				t.day = inputControl(1, 30);
+			}
+			else if (t.month == 1 || t.month == 3 || t.month == 5 || t.month == 7 || t.month == 8 || t.month == 10 || t.month == 12) {
+				t.day = inputControl(1, 31);
+			}
+			system("cls");
+			vector <string> focus = { "Athletic","Tactical","Technical","Scrimmage" };
+			int b = menu(focus, "FOCUS");
+			switch (b) {
+			case 1: {
+				t.focus = "athletic";
+				break;
+			}
+			case 2: {
+				t.focus = "tactical";
+				break;
+			}
+			case 3: {
+				t.focus = "technical";
+				break;
+			}
+			case 4: {
+				t.focus = "scrimmage";
+				break;
+			}
+			}
+			system("cls");
+			cout << "---------------" << endl;
+			cout << "    WORKOUTS   " << endl;
+			cout << "---------------" << endl << endl;
+			cout << "How many exercises did you set? ";
+			int r = inputControl(1, 100);
+			cout << endl;
+			for (int i = 0;i < r;i++) {
+				WORKOUT w;
+				cout << "Insert the name of the " << i+1 << " exercise";
+				getline(cin, w.name);
+				cout << endl << "How many sets? ";
+				w.times = inputControl(1, 20);
+				t.workout.push_back(w);
+			}
+			for (int i = 0; i < player.size();i++) {
+				vector <string> w = { "Present","Absent","Justified","Injured" };
+				int q = menuS(w, "------------\n  PRESENCE  \n------------\n\nPlayer: " + player[i].name + " " + player[i].surname + "\n");
+				switch (q) {
+				case 1: {
+					player[i].presence += 1;
+					if (player[i].status == "injured") {
+						player[i].status = "active";
+					}
+					break;
+				}
+				case 4: {
+					player[i].status = "injured";
+					break;
+				}
+				}
+			}
+			system("cls");
+			cout << "------------------------" << endl;
+			cout << "  NEW TRAINING SESSION  " << endl;
+			cout << "------------------------" << endl << endl;
+			training.push_back(t);
+			cout << endl << "Training session added succesfully" << endl;
+			clear();
+			break;
+		}
+		case 2: {
+
+			break;
+		}
+		case 3: {
+
+			break;
+		}
+		case 4: {
+			system("cls");
+			return;
+		}
+		}
+	}
 }
 
 void matches() {
@@ -400,4 +510,4 @@ void share() {
 
 void settings() {
 
-}*/
+}

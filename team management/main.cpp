@@ -19,7 +19,7 @@ int main() {
 			break;
 		}
 		case 2: {
-			//training();
+			train();
 			break;
 		}
 		case 3: {

@@ -10,18 +10,33 @@ struct PLAYER {
 	string birth;
 	int number;
 	string role;
-	string status = "active";//active,injured,suspended
+	string status = "active";
 	int technique = 0;
 	int physical = 0;
 	int tactical = 0;
 	int attitude = 0;
+	int presence = 0;
 };
+
+struct WORKOUT {
+	string name;
+	int times;
+};
+
+struct TRAINING {
+	int day;
+	int month;
+	string focus;
+	vector <WORKOUT> workout;
+};
+
+extern vector <TRAINING> training;
 
 extern vector <PLAYER> player;
 
 void roster();
 
-void training();
+void train();
 
 void matches();
 
