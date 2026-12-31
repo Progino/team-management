@@ -8,7 +8,7 @@
 using namespace std;
 
 int main() {
-	configuration();
+	//configuration();
 	system("cls");
 	vector <string> m = { "Roster management","Training and attendance","Matches and lineups","Analytics and reports","Export and share","Settings","Exit"};
 	while (true) {

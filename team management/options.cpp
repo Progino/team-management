@@ -25,27 +25,57 @@ void roster() {
 				clear();
 				break;
 			}
-			cout << "-------------------------------------------------------------" << endl;
-			cout << "                          ROSTER                             " << endl;
-			cout << "-------------------------------------------------------------" << endl << endl;
-			cout << left << setw(5) << "#";
-			cout << setw(22) << "PLAYER";
-			cout << setw(14) << "ROLE";
-			cout << setw(13) << "BIRTH";
-			cout << setw(12) << "STATUS"<<endl;
-			cout << "-------------------------------------------------------------" << endl;
-			for (int i = 0;i < player.size();i++) {
-				if (player[i].status != "active") {
-					cout << "\033[31m";
-				}
-				cout << left << setw(5) << player[i].number;
-				cout << setw(22) << (player[i].name + " " + player[i].surname);
-				cout << setw(14) << player[i].role;
-				cout << setw(13) << player[i].birth;
-				cout << setw(12) << player[i].status << "\033[0m" << endl;
+			vector <string> p = { "View Full roster","View skills","Exit"};
+			int u = menu(p, "ROSTER");
+			if (u == 3) {
+				system("cls");
+				break;
 			}
-			clear();
-			break;
+			else if (u == 1) {
+				cout << "-------------------------------------------------------------" << endl;
+				cout << "                          ROSTER                             " << endl;
+				cout << "-------------------------------------------------------------" << endl << endl;
+				cout << left << setw(5) << "#";
+				cout << setw(22) << "PLAYER";
+				cout << setw(14) << "ROLE";
+				cout << setw(13) << "BIRTH";
+				cout << setw(12) << "STATUS" << endl;
+				cout << "-------------------------------------------------------------" << endl;
+				for (int i = 0;i < player.size();i++) {
+					if (player[i].status != "active") {
+						cout << "\033[31m";
+					}
+					cout << left << setw(5) << player[i].number;
+					cout << setw(22) << (player[i].name + " " + player[i].surname);
+					cout << setw(14) << player[i].role;
+					cout << setw(13) << player[i].birth;
+					cout << setw(12) << player[i].status << "\033[0m" << endl;
+				}
+				clear();
+				break;
+			}
+			else if (u == 2) {
+				cout << "-------------------------------------------------------------------------------" << endl;
+				cout << "                                   SKILLS                                      " << endl;
+				cout << "-------------------------------------------------------------------------------" << endl << endl;
+				cout << left << setw(22) << "PLAYER" << setw(13) << "TECHNIQUE" << setw(12) << "PHYSICAL" << setw(12) << "TACTICAL" << setw(12) << "ATTITUDE" << setw(4) << "OVERALL" << endl;
+				cout << "-------------------------------------------------------------------------------" << endl;
+				for (int i = 0; i < player.size();i++) {
+					if(player[i].technique == 0){
+						cout << left << setw(22) << player[i].name + " " + player[i].surname;
+						cout << setw(13) << "-" << setw(12) << "-";
+						cout << setw(12) << "-" << setw(12) << "-" << setw(4) << "N/A" << endl;
+					}
+					else {
+						float ov = (player[i].technique + player[i].physical + player[i].tactical + player[i].attitude) / 4.0f;
+						cout << left << setw(22) << player[i].name + " " + player[i].surname;
+						cout << setw(13) << player[i].technique << setw(12) << player[i].physical;
+						cout << setw(12) << player[i].tactical << setw(12) << player[i].attitude << setw(4) << fixed << setprecision(1) << ov << endl;
+					}
+				}
+				clear();
+				break;
+			}
 		}
 		case 2: {
 			system("cls");
@@ -224,7 +254,83 @@ void roster() {
 			break;
 		}
 		case 4: {
-			//skill
+			if (player.empty()) {
+				cout << "----------------------" << endl;
+				cout << "   SKILL EVALUATION   " << endl;
+				cout << "----------------------" << endl << endl;
+				cout << "No player to evaluate" << endl;
+				cout << "Add a player first";
+				clear();
+				break;
+			}
+			vector <string> name;
+			for (int i = 0;i < player.size();i++) {
+				string s = player[i].name + " " + player[i].surname;
+				name.push_back(s);
+			}
+			name.push_back("Exit");
+			int d = menu(name, "SKILL EVALUATION") - 1;
+			if (d == player.size()) {
+				system("cls");
+				break;
+			}
+			if (player[d].technique == 0) {
+				system("cls");
+				cout << "---------------------" << endl;
+				cout << "  SKILL EVALUATION   " << endl;
+				cout << "---------------------" << endl << endl;
+				cout << name[d] << endl << endl;
+				cout << "Insert a vote 1-10 for all skills" << endl << endl;
+				cout << "Technique: ";
+				player[d].technique = inputControl(1, 10);
+				cout << endl << "Phisycal: ";
+				player[d].physical = inputControl(1, 10);
+				cout << endl << "Tactical: ";
+				player[d].tactical = inputControl(1, 10);
+				cout << endl << "Attitude: ";
+				player[d].attitude = inputControl(1, 10);
+				cout << endl << "Skill evaluation saved";
+				clear();
+				break;
+			}
+			else {
+				system("cls");
+				vector <string> skill = { "Technique " + to_string(player[d].technique),"Phisycal " + to_string(player[d].physical),"Tactical " + to_string(player[d].tactical),"Attitude " + to_string(player[d].attitude),"Exit"};
+				int f = menu(skill, "SKILL EVALUATION");
+				switch (f) {
+				case 1: {
+					cout << endl << "Insert the new technique vote: ";
+					player[d].technique = inputControl(1, 10);
+					cout << endl;
+					clear();
+					break;
+				}
+				case 2: {
+					cout << endl << "Insert the new phisycal vote: ";
+					player[d].physical = inputControl(1, 10);
+					cout << endl;
+					clear();
+					break;
+				}
+				case 3: {
+					cout << endl << "Insert the new tactical vote: ";
+					player[d].tactical = inputControl(1, 10);
+					cout << endl;
+					clear();
+					break;
+				}
+				case 4: {
+					cout << endl << "Insert the new attitude vote: " << endl;
+					player[d].attitude = inputControl(1, 10);
+					clear();
+					break;
+				}
+				case 5: {
+					system("cls");
+					break;
+				}
+				}
+			}
 			break;
 		}
 		case 5: {

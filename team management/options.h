@@ -11,6 +11,10 @@ struct PLAYER {
 	int number;
 	string role;
 	string status = "active";//active,injured,suspended
+	int technique = 0;
+	int physical = 0;
+	int tactical = 0;
+	int attitude = 0;
 };
 
 extern vector <PLAYER> player;
