@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <iomanip>
 
 using namespace std;
 
@@ -15,7 +16,35 @@ void roster() {
 		int b = menu(a, "ROSTER");
 		switch (b) {
 		case 1: {
-			//full roster
+			if (player.empty()) {
+				cout << "--------------" << endl;
+				cout << "    ROSTER    " << endl;
+				cout << "--------------" << endl << endl;
+				cout << "No player to view" << endl;
+				cout << "Add a player first";
+				clear();
+				break;
+			}
+			cout << "-------------------------------------------------------------" << endl;
+			cout << "                          ROSTER                             " << endl;
+			cout << "-------------------------------------------------------------" << endl << endl;
+			cout << left << setw(5) << "#";
+			cout << setw(22) << "PLAYER";
+			cout << setw(14) << "ROLE";
+			cout << setw(13) << "BIRTH";
+			cout << setw(12) << "STATUS"<<endl;
+			cout << "-------------------------------------------------------------" << endl;
+			for (int i = 0;i < player.size();i++) {
+				if (player[i].status != "active") {
+					cout << "\033[31m";
+				}
+				cout << left << setw(5) << player[i].number;
+				cout << setw(22) << (player[i].name + " " + player[i].surname);
+				cout << setw(14) << player[i].role;
+				cout << setw(13) << player[i].birth;
+				cout << setw(12) << player[i].status << "\033[0m" << endl;
+			}
+			clear();
 			break;
 		}
 		case 2: {
