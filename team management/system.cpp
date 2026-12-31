@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <conio.h>
+#include <limits>
 
 using namespace std;
 
@@ -114,4 +115,10 @@ int menuS(vector <string> s, string t) {
 		}
 		system("cls");
 	}
+}
+
+void clear() {
+	cout << endl << "(Press enter to continue)" << endl;
+	cin.get();
+	system("cls");
 }
