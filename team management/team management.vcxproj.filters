@@ -27,6 +27,9 @@
     <ClCompile Include="options.cpp">
       <Filter>File di origine</Filter>
     </ClCompile>
+    <ClCompile Include="file.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="configuration.h">
@@ -36,6 +39,9 @@
       <Filter>File di intestazione</Filter>
     </ClInclude>
     <ClInclude Include="options.h">
+      <Filter>File di intestazione</Filter>
+    </ClInclude>
+    <ClInclude Include="file.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
   </ItemGroup>

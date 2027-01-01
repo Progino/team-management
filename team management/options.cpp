@@ -1,5 +1,6 @@
 #include "system.h"
 #include "options.h"
+#include "file.h"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -122,6 +123,7 @@ void roster() {
 			cout << "role         : " << p.role << endl;
 			cout << "date of birth: " << p.birth << endl;
 			player.push_back(p);
+			savePlayer();
 			clear();
 			break;
 		}
@@ -158,6 +160,7 @@ void roster() {
 					cout << "Previously: " << player[c].name;
 					getline(cin , player[c].name);
 					cout << endl<< "Name updated";
+					savePlayer();
 					clear();
 					break;
 				}
@@ -167,6 +170,7 @@ void roster() {
 					cout << "Previously: " << player[c].surname;
 					getline(cin, player[c].surname);
 					cout << endl << "Surname updated";
+					savePlayer();
 					clear();
 					break;
 				}
@@ -176,6 +180,7 @@ void roster() {
 					cout << "Previuosly: " << player[c].birth;
 					getline(cin, player[c].birth);
 					cout << endl << "date of birth updated";
+					savePlayer();
 					clear();
 					break;
 				}
@@ -185,6 +190,7 @@ void roster() {
 					cout << "Previously: " << to_string(player[c].number) << endl;
 					player[c].number = inputControl(1, 99);
 					cout << endl << "Jersey number updated";
+					savePlayer();
 					clear();
 					break;
 				}
@@ -218,6 +224,7 @@ void roster() {
 						break;
 					}
 					}
+					savePlayer();
 					break;
 				}
 				case 6: {
@@ -244,6 +251,7 @@ void roster() {
 						break;
 					}
 					}
+					savePlayer();
 					break;
 				}
 				case 7: {
@@ -291,6 +299,7 @@ void roster() {
 				cout << endl << "Attitude: ";
 				player[d].attitude = inputControl(1, 10);
 				cout << endl << "Skill evaluation saved";
+				savePlayer();
 				clear();
 				break;
 			}
@@ -331,6 +340,7 @@ void roster() {
 					break;
 				}
 				}
+				savePlayer();
 			}
 			break;
 		}
@@ -362,6 +372,7 @@ void roster() {
 				if (e == 1) {
 					player.erase(player.begin() + (d));
 					cout << endl << "Player removed succesfully";
+					savePlayer();
 					clear();
 					break;
 				}
@@ -479,6 +490,7 @@ void train() {
 			cout << "------------------------" << endl << endl;
 			training.push_back(t);
 			cout << endl << "Training session added succesfully" << endl;
+			savePlayer();
 			clear();
 			break;
 		}

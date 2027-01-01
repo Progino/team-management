@@ -1,6 +1,7 @@
 #include "system.h"
 #include "configuration.h"
 #include "options.h"
+#include "file.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -8,7 +9,8 @@
 using namespace std;
 
 int main() {
-	//configuration();
+	loadPlayer();
+	configuration();
 	system("cls");
 	vector <string> m = { "Roster management","Training and attendance","Matches and lineups","Analytics and reports","Export and share","Settings","Exit"};
 	while (true) {
