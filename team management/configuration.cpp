@@ -2,10 +2,58 @@
 #include "system.h"
 #include <iostream>
 #include <string>
+#include <sstream>
+#include <fstream>
+
 
 using namespace std;
 
 MAIN team;
+
+const string con = "configuration.txt";
+
+void saveConfiguration() {
+	ofstream file(con);
+	if (!file.is_open()) {
+		return;
+	}
+	file << team.team << ";" << team.coach << ";" << team.season << ";" << team.category << ";" << team.sport << ";";
+
+	file.close();
+}
+
+bool loadConfiguration() {
+	ifstream file(con);
+	if (!file.is_open()) {
+		return false;
+	}
+
+	string line;
+	if (!getline(file, line) || line.empty()) {
+		file.close();
+		return false;
+	}
+	else {
+		stringstream ss(line);
+		string t;
+		string coach;
+		string season;
+		string category;
+		string sport;
+		getline(ss, t, ';');
+		getline(ss, coach, ';');
+		getline(ss, season, ';');
+		getline(ss, category, ';');
+		getline(ss, sport, ';');
+		team.team = t;
+		team.coach = coach;
+		team.season = season;
+		team.category = category;
+		team.sport = sport;
+	}
+	file.close();
+	return true;
+}
 
 void configuration() {
 	cout << "-----------------" << endl;
@@ -41,6 +89,7 @@ void configuration() {
 		int b = menuS(y, g);
 		if (b == 2) {
 			system("cls");
+			saveConfiguration();
 			return;
 		}
 		else if (b == 1) {
@@ -93,6 +142,7 @@ void configuration() {
 				break;
 			}
 			}
+			saveConfiguration();
 		}
 	}
 }

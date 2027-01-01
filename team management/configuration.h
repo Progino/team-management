@@ -2,15 +2,20 @@
 #include <iostream>
 #include <string>
 
+using namespace std;
 
 struct MAIN {
-	std::string team;
-	std::string coach;
-	std::string season;
-	std::string category;
-	std::string sport;
+	string team;
+	string coach;
+	string season;
+	string category;
+	string sport;
 };
 
 extern MAIN team;
 
 void configuration();
+
+void saveConfiguration();
+
+bool loadConfiguration();
