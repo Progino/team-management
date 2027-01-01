@@ -392,7 +392,7 @@ void train() {
 		cout << "  NEW TRAINING SESSION  " << endl;
 		cout << "------------------------" << endl << endl;
 		cout << "No player to train" << endl;
-		cout << "Add a player first";
+		cout << "Add a player first" << endl;
 		clear();
 		return;
 	}
@@ -448,12 +448,14 @@ void train() {
 			cout << endl;
 			for (int i = 0;i < r;i++) {
 				WORKOUT w;
-				cout << "Insert the name of the " << i+1 << " exercise";
+				cout << "Insert the name of the " << i+1 << " exercise  ";
 				getline(cin, w.name);
 				cout << endl << "How many sets? ";
 				w.times = inputControl(1, 20);
+				cout << endl;
 				t.workout.push_back(w);
 			}
+			system("cls");
 			for (int i = 0; i < player.size();i++) {
 				vector <string> w = { "Present","Absent","Justified","Injured" };
 				int q = menuS(w, "------------\n  PRESENCE  \n------------\n\nPlayer: " + player[i].name + " " + player[i].surname + "\n");
@@ -481,11 +483,89 @@ void train() {
 			break;
 		}
 		case 2: {
-
+			system("cls");
+			if (training.empty()) {
+				cout << "----------------" << endl;
+				cout << "   ATTENDANCE   " << endl;
+				cout << "----------------" << endl << endl;
+				cout << "No trainings yet" << endl;
+				cout << "Add a training first" << endl;
+				clear();
+				break;
+			}
+			
+			cout << "---------------------------------------------" << endl;
+			cout << "                  ATTENDANCE                 " << endl;
+			cout << "---------------------------------------------" << endl << endl;
+			cout << left << setw(22) << "NAME" << setw(12) << "SESSIONS" << setw(14) << "ATTENDANCE" << endl;
+			cout << "---------------------------------------------" << endl;
+			for (int i = 0; i < player.size();i++) {
+				float at = (player[i].presence * 100.0f) / training.size();
+				cout << left << setw(22) << player[i].name + " " + player[i].surname;
+				cout << setw(12) << to_string(player[i].presence) + "/" + to_string(training.size());
+				if (at <= 60 && at > 50) {
+					cout << "\033[33m";
+				}
+				else if (at <= 50) {
+					cout << "\033[31m";
+				}
+				else if (at > 60) { 
+					cout << "\033[32m";
+				}
+				cout << setw(3) << fixed << setprecision(1) << at << "%" << "\033[0m" << endl;
+			}
+			clear();
 			break;
 		}
 		case 3: {
+			system("cls");
+			if (training.empty()) {
+				cout << "--------------------" << endl;
+				cout << "  TRAINING HISTORY  " << endl;
+				cout << "--------------------" << endl << endl;
+				cout << "No trainings yet" << endl;
+				cout << "Add atraining first" << endl;
+				clear();
+				break;
+			}
+			vector <string> tra;
+			for (int i = 0; i < training.size();i++) {
+				string m;
+				if (training[i].day < 10) {
+					m = "0" + to_string(training[i].day);
+				}
+				else {
+					m = to_string(training[i].day);
+				}
+				if (training[i].month < 10) {
+					m = m + "/0" + to_string(training[i].month);
+				}
+				else {
+					m = m + "/" + to_string(training[i].month);
+				}
+				m = m + " - " + training[i].focus;
+				tra.push_back(m);	
+			}
+			tra.push_back("Exit");
 
+			while (true) {
+				int p = menu(tra, "TRAINING HISTORY") - 1;
+				if (p == tra.size() - 1) {
+					system("cls");
+					break;
+				}
+				else {
+					cout << "--------------------" << endl;
+					cout << "   " << tra[p].substr(0, 5) << " TRAINING  " << endl;
+					cout << "--------------------" << endl << endl;
+					cout << left << setw(15) << "EXERCISE" << "SETS" << endl;
+					cout << "--------------------" << endl;
+					for (int i = 0; i < training[p].workout.size();i++) {
+						cout << left << setw(15) << training[p].workout[i].name << training[p].workout[i].times << endl;
+					}
+					clear();
+				}
+			}
 			break;
 		}
 		case 4: {
