@@ -10,3 +10,7 @@ void loadPlayer();
 void saveTraining();
 
 void loadTraining();
+
+void saveMatch();
+
+void loadMatch();

@@ -31,9 +31,24 @@ struct TRAINING {
 	vector <WORKOUT> workout;
 };
 
-extern vector <TRAINING> training;
+struct MATCH {
+	int day = 0;
+	int month = 0;
+	string opponent;
+	string location;
+	string type;
+	bool played = false;
+	vector <int> present;
+	int goalDone = 0;
+	int goalAgainst = 0;
+
+};
 
 extern vector <PLAYER> player;
+
+extern vector <TRAINING> training;
+
+extern vector <MATCH> match;
 
 void roster();
 

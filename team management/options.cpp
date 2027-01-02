@@ -589,18 +589,130 @@ void train() {
 	}
 }
 
-void matches() {
+vector <MATCH> match;
 
+void matches() {
+	system("cls");
+	vector <string> a = { "Schedule new match","Manage call-ups","Log match result","Match history","Exit" };
+	while (true) {
+		int b = menu(a, "MATCHES AND LINEUPS");
+		switch (b) {
+		case 1: {
+			cout << "-------------" << endl;
+			cout << "  NEW MATCH  " << endl;
+			cout << "-------------" << endl << endl;
+			MATCH m;
+			cout << "Insert the month(in number): ";
+			m.month = inputControl(1, 12);
+			cout << "Insert the day: ";
+			if (m.month == 2) {
+				m.day = inputControl(1, 28);
+			}
+			else if (m.month == 4 || m.month == 6 || m.month == 9 || m.month == 11) {
+				m.day = inputControl(1, 30);
+			}
+			else if (m.month == 1 || m.month == 3 || m.month == 5 || m.month == 7 || m.month == 8 || m.month == 10 || m.month == 12) {
+				m.day = inputControl(1, 31);
+			}
+			cout << endl << "Insert the opponent ";
+			getline(cin, m.opponent);
+			system("cls");
+			vector <string> c = { "Home","Away" };
+			int d = menu(c, "LOCATION");
+			if (d == 1) {
+				m.location = "home";
+			}
+			else if (d == 2) {
+				m.location = "away";
+			}
+			system("cls");
+			vector <string> e = { "League","Cup","Friendly" };
+			int f = menu(e, "TYPE");
+			switch (f) {
+			case 1: {
+				m.type = "league";
+				break;
+			}
+			case 2: {
+				m.type = "cup";
+				break;
+			}
+			case 3: {
+				m.type = "friendly";
+				break;
+			}
+			}
+			system("cls");
+			cout << "-------------" << endl;
+			cout << "    RECAP    " << endl;
+			cout << "-------------" << endl << endl;
+			cout << "Date:     ";
+			if (m.day < 10) {
+				 cout << "0" + to_string(m.day);
+			}
+			else {
+				cout << to_string(m.day);
+			}
+			if (m.month < 10) {
+				cout << "/0" + to_string(m.month) << endl;;
+			}
+			else {
+				cout << "/" + to_string(m.month) << endl;
+			}
+			cout << "Opponent: " << m.opponent << endl;
+			cout << "Location: " << m.location << endl;
+			cout << "Type:     " << m.type << endl;
+			match.push_back(m);
+			saveMatch();
+			clear();
+			break;
+		}
+		case 2: {
+
+			break;
+		}
+		case 3: {
+
+			break;
+		}
+		case 4: {
+
+			break;
+		}
+		case 5: {
+			system("cls");
+			return;
+		}
+		}
+	}
 }
 
 void analytics() {
-
+	system("cls");
+	cout << "-------------------------" << endl;
+	cout << "  ANALYTICS AND REPORTS  " << endl;
+	cout << "-------------------------" << endl << endl;
+	cout << "COMING SOON" << endl;
+	clear();
+	return;
 }
 
 void share() {
-
+	system("cls");
+	cout << "----------------------" << endl;
+	cout << "   EXPORT AND SHARE   " << endl;
+	cout << "----------------------" << endl << endl;
+	cout << "COMING SOON" << endl;
+	clear();
+	return;
 }
 
 void settings() {
-
+	system("cls");
+	cout << "--------------" << endl;
+	cout << "   SETTINGS   " << endl;
+	cout << "--------------" << endl << endl;
+	cout << "COMING SOON" << endl;
+	clear();
+	return;
 }

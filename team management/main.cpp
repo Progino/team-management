@@ -11,6 +11,7 @@ using namespace std;
 int main() {
 	loadPlayer();
 	loadTraining();
+	loadMatch();
 	if (!loadConfiguration()) {
 		configuration();
 	}
@@ -28,19 +29,19 @@ int main() {
 			break;
 		}
 		case 3: {
-			//matches();
+			matches();
 			break;
 		}
 		case 4: {
-			//analytics();
+			analytics();
 			break;
 		}
 		case 5: {
-			//share();
+			share();
 			break;
 		}
 		case 6: {
-			//settings();
+			settings();
 			break;
 		}
 		case 7: {

@@ -10,6 +10,8 @@ const string pla = "players.txt";
 
 const string tra = "trainings.txt";
 
+const string mat = "matches.txt";
+
 void savePlayer() {
 	ofstream file(pla);
 	if (!file.is_open()) {
@@ -128,6 +130,68 @@ void loadTraining() {
 			}
 		}
 		training.push_back(t);
+	}
+	file.close();
+}
+
+void saveMatch() {
+	ofstream file(mat);
+	if (!file.is_open()) {
+		return;
+	}
+	
+	for (int i = 0; i < match.size();i++) {
+		file << match[i].day << ";" << match[i].month << ";" << match[i].opponent << ";" << match[i].location << ";" << match[i].type << ";" << match[i].played << ";" << match[i].goalDone << ";" << match[i].goalAgainst << endl;
+		for (int j = 0;j < match[i].present.size();j++) {
+			file << match[i].present[j] << ";";
+		}
+		file << endl;
+	}
+	file.close();
+}
+
+void loadMatch() {
+	ifstream file(mat);
+	if (!file.is_open()) {
+		return;
+	}
+
+	string line;
+	while (getline(file, line) && !line.empty()) {
+		stringstream ss(line);
+		string day;
+		string month;
+		string opponent;
+		string location;
+		string type;
+		string played;
+		string g1;
+		string g2;
+		getline(ss, day, ';');
+		getline(ss, month, ';');
+		getline(ss, opponent, ';');
+		getline(ss, location, ';');
+		getline(ss, type, ';');
+		getline(ss, played, ';');
+		getline(ss, g1, ';');
+		getline(ss, g2, ';');
+		MATCH m;
+		m.day = stoi(day);
+		m.month = stoi(month);
+		m.opponent = opponent;
+		m.location = location;
+		m.type = type;
+		m.played = (bool)stoi(played);
+		m.goalDone = stoi(g1);
+		m.goalAgainst = stoi(g2);
+		if (getline(file, line)) {
+			stringstream ss(line);
+			string a;
+			while (getline(ss, a, ';')) {
+				m.present.push_back(stoi(a));
+			}
+		}
+		match.push_back(m);
 	}
 	file.close();
 }
