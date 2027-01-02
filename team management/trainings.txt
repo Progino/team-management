@@ -1,0 +1,4 @@
+3;12;athletic;
+jump;5;skip;2;run;1;sprint;5;
+8;12;technical;
+chill;1;

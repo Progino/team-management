@@ -8,6 +8,8 @@
 
 const string pla = "players.txt";
 
+const string tra = "trainings.txt";
+
 void savePlayer() {
 	ofstream file(pla);
 	if (!file.is_open()) {
@@ -79,9 +81,53 @@ void loadPlayer() {
 }
 
 void saveTraining() {
-
+	ofstream file(tra);
+	if (!file.is_open()) {
+		return;
+	}
+	
+	for (int i = 0;i < training.size();i++) {
+		file << training[i].day << ";" << training[i].month << ";" << training[i].focus << ";" << endl;
+		for (int j = 0; j < training[i].workout.size(); j++) {
+			file << training[i].workout[j].name << ";" << training[i].workout[j].times << ";";
+		}
+		file << endl;
+	}
+	file.close();
 }
 
 void loadTraining() {
-
+	ifstream file(tra);
+	if (!file.is_open()) {
+		return;
+	}
+	
+	string line;
+	while (getline(file, line) && !line.empty()) {
+		TRAINING t;
+		stringstream ss(line);
+		string day;
+		string month;
+		string focus;
+		getline(ss, day, ';');
+		getline(ss, month, ';');
+		getline(ss, focus, ';');
+		t.day = stoi(day);
+		t.month = stoi(month);
+		t.focus = focus;
+		if (getline(file, line)) {
+			stringstream ss(line);
+			string name;
+			while (getline(ss, name, ';')) {
+				string times;
+				getline(ss, times, ';');
+				WORKOUT w;
+				w.name = name;
+				w.times = stoi(times);
+				t.workout.push_back(w);
+			}
+		}
+		training.push_back(t);
+	}
+	file.close();
 }

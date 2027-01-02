@@ -490,6 +490,7 @@ void train() {
 			cout << "------------------------" << endl << endl;
 			training.push_back(t);
 			cout << endl << "Training session added succesfully" << endl;
+			saveTraining();
 			savePlayer();
 			clear();
 			break;

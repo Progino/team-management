@@ -1,0 +1,8 @@
+john;bread;01/01/2001;
+45;goalkeeper;active;
+0;0;0;0;
+2;
+jack;red;05/04/2002;
+12;defender;active;
+0;0;0;0;
+1;

@@ -7,3 +7,6 @@ void savePlayer();
 
 void loadPlayer();
 
+void saveTraining();
+
+void loadTraining();
